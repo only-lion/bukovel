@@ -172,11 +172,11 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
 </div>
 
 <nav class="tabs" role="tablist" id="tabs">
-  <button class="me" id="whoBtn" aria-haspopup="dialog" aria-expanded="false"><span class="av" id="av">?</span><span id="whoName">Хто ти?</span></button>
   <button role="tab" data-v="plan" aria-selected="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>План</button>
   <button role="tab" data-v="budget" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Бюджет</button>
   <button role="tab" data-v="todo" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Заздалегідь</button>
   <button role="tab" data-v="info" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Інфо</button>
+  <button class="me" id="whoBtn" aria-haspopup="dialog" aria-expanded="false"><span class="av" id="av">?</span><span id="whoName">Хто ти?</span></button>
 </nav>
 </div>
 
@@ -283,7 +283,7 @@ const renderTodo=()=>{
  const L=todoList();
  $('todo').innerHTML=L.map((t,i)=>`<label><input type="checkbox" id="t${i}"${st[i]?' checked="checked"':''}/><div><b>${t[0]}</b><span>${t[1]}</span></div></label>`).join('');
  const n=L.filter((_,i)=>st[i]).length;$('pg').style.width=(n/L.length*100)+'%';$('pt').textContent=`${n} з ${L.length}`;
- $('todoSub').textContent=me?`Список для: ${me.n}. Галочки зберігаються на цьому телефоні.`:'Обери себе зліва внизу, щоб побачити свій список.';
+ $('todoSub').textContent=me?`Список для: ${me.n}. Галочки зберігаються на цьому телефоні.`:'Обери себе справа внизу, щоб побачити свій список.';
  $('todo').onchange=e=>{st[+e.target.id.slice(1)]=e.target.checked;ls.set(key,JSON.stringify(st));renderTodo()};
 };
 
