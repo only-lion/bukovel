@@ -24,12 +24,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
-header{background:var(--pine);color:var(--snow);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 0;flex:none;position:relative;z-index:3}
-.who{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 4px;border-radius:999px;background:rgba(255,255,255,.1)}
+header{background:var(--pine);color:var(--snow);padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0;flex:none;position:relative;z-index:3}
 .av{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px Rubik,sans-serif;flex:none}
-.who b{font:700 18px/1 Rubik,sans-serif}
-.who svg{width:18px;height:18px;stroke:#bcd6d5;fill:none;stroke-width:2.5;flex:none}
-header h1{font-size:24px;margin:12px 0 0}
+header h1{font-size:24px;margin:0}
 header svg.mt{display:block;width:calc(100% + 32px);margin:6px -16px -1px;height:44px}
 header svg.mt .gr{fill:var(--bg)}
 
@@ -94,12 +91,16 @@ header svg.mt .gr{fill:var(--bg)}
 .prog .g s{display:block;height:100%;background:var(--red);transition:width .25s}
 .links a{text-decoration:none}
 
-nav.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pine);border-top:1px solid rgba(255,255,255,.08);padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px)}
+nav.tabs .me .av{width:26px;height:26px;font-size:13px;border:2px solid transparent}
+nav.tabs .me span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.tabs .me[aria-expanded=true] .av{border-color:#fff}
+nav.tabs{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--pine);border-top:1px solid rgba(255,255,255,.08);padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px)}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;font-size:12px;color:#8fa9aa;border-radius:12px}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-selected=true]{color:#ff6a57}
 
-.scrim{position:fixed;inset:0;background:rgba(5,15,17,.55);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.scrim{position:fixed;inset:0;background:rgba(8,22,24,.5);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.scrim.first{background:rgba(15,42,46,.82);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
 .scrim.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 16px);animation:up .22s ease}
 @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
@@ -116,11 +117,6 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
 <body>
 <div class="app">
 <header>
-  <button class="who" id="whoBtn" aria-haspopup="dialog">
-    <span class="av" id="av">?</span>
-    <b id="whoName">Обери себе</b>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-  </button>
   <h1>Буковель, 17–21 лютого</h1>
   <svg xmlns="http://www.w3.org/2000/svg" class="mt" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 36 L50 12 L85 28 L130 4 L175 30 L220 9 L265 27 L310 2 L355 23 L400 10 L400 44 L0 44Z" fill="#3f6b6e" opacity=".55"/>
@@ -176,6 +172,7 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
 </div>
 
 <nav class="tabs" role="tablist" id="tabs">
+  <button class="me" id="whoBtn" aria-haspopup="dialog" aria-expanded="false"><span class="av" id="av">?</span><span id="whoName">Хто ти?</span></button>
   <button role="tab" data-v="plan" aria-selected="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>План</button>
   <button role="tab" data-v="budget" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Бюджет</button>
   <button role="tab" data-v="todo" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Заздалегідь</button>
@@ -286,19 +283,19 @@ const renderTodo=()=>{
  const L=todoList();
  $('todo').innerHTML=L.map((t,i)=>`<label><input type="checkbox" id="t${i}"${st[i]?' checked="checked"':''}/><div><b>${t[0]}</b><span>${t[1]}</span></div></label>`).join('');
  const n=L.filter((_,i)=>st[i]).length;$('pg').style.width=(n/L.length*100)+'%';$('pt').textContent=`${n} з ${L.length}`;
- $('todoSub').textContent=me?`Список для: ${me.n}. Галочки зберігаються на цьому телефоні.`:'Обери себе вгорі, щоб побачити свій список.';
+ $('todoSub').textContent=me?`Список для: ${me.n}. Галочки зберігаються на цьому телефоні.`:'Обери себе зліва внизу, щоб побачити свій список.';
  $('todo').onchange=e=>{st[+e.target.id.slice(1)]=e.target.checked;ls.set(key,JSON.stringify(st));renderTodo()};
 };
 
 const render=()=>{
  $('av').textContent=me?me.n[0]:'?';
- $('whoName').textContent=me?me.n:'Обери себе';
+ $('whoName').textContent=me?me.n:'Хто ти?';
  renderPlan();renderBudget();renderTodo();
  $('people').innerHTML=PEOPLE.map(p=>`<button data-id="${p.id}" aria-current="${me&&me.id===p.id?'true':'false'}"><span class="av">${p.n[0]}</span><span><b>${p.n}</b><span>${p.d}</span></span></button>`).join('');
 };
 
-const openSheet=()=>{$('scrim').classList.add('on')};
-const closeSheet=()=>{$('scrim').classList.remove('on')};
+const openSheet=()=>{$('scrim').classList.toggle('first',!me);$('scrim').classList.add('on');$('whoBtn').setAttribute('aria-expanded','true')};
+const closeSheet=()=>{$('scrim').classList.remove('on','first');$('whoBtn').setAttribute('aria-expanded','false')};
 $('whoBtn').addEventListener('click',openSheet);
 $('scrim').addEventListener('click',e=>{if(e.target===$('scrim')&&me)closeSheet()});
 $('people').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=PEOPLE.find(p=>p.id===b.dataset.id);ls.set('bk-user',me.id);render();closeSheet()});
@@ -306,9 +303,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&me)closeSheet();if(
 
 $('risks').innerHTML=RISKS.map(r=>`<div class="it"><div class="dot">!</div><div><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join('');
 
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
- [...$('tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ [...$('tabs').querySelectorAll('button[data-v]')].forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
  if(b.dataset.v==='plan')requestAnimationFrame(()=>{pager.scrollLeft=cur*pager.clientWidth});
 });
 
