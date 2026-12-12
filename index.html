@@ -90,6 +90,20 @@ header svg.mt .gr{fill:var(--bg)}
 .prog .g{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
 .prog .g s{display:block;height:100%;background:var(--red);transition:width .25s}
 .links a{text-decoration:none}
+.team{display:grid;gap:10px;margin-bottom:18px}
+.tm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.tmh{display:flex;align-items:center;gap:10px}
+.tmh .av{width:30px;height:30px;font-size:14px}
+.tmh b{font-weight:600;font-size:17px}
+.tmh em{margin-left:auto;font-style:normal;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.tmh em.ok{color:var(--pine);font-weight:600}
+.tm .g{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0 8px}
+.tm .g s{display:block;height:100%;background:var(--pine);transition:width .25s}
+.tm ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tm li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.tm li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;margin-top:1px}
+.tm li.ok{color:var(--mute)}
+.tm li.ok::before{border:0;background:var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 
 nav.tabs .me .av{width:26px;height:26px;font-size:13px;border:2px solid transparent}
 nav.tabs .me span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -143,9 +157,11 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
   <section class="view" id="v-todo" aria-label="Зробити заздалегідь">
     <div class="scroll"><div class="wrap">
       <h2 class="sec">Зробити заздалегідь</h2>
-      <p class="sub" id="todoSub">Галочки зберігаються на цьому телефоні.</p>
+      <p class="sub" id="todoSub">Завантажую спільний список…</p>
       <div class="prog"><div class="g"><s id="pg"></s></div><span id="pt"></span></div>
       <div class="list" id="todo"></div>
+      <h2 class="sec">Команда</h2>
+      <div class="team" id="team"></div>
     </div></div>
   </section>
 
@@ -233,10 +249,10 @@ const BUDGET=[
  ['Чани, 2 години',1000,'Великий чан, ~4 000 ₴ на компанію',1]
 ];
 const TODO={
- common:[['Купити скі-пас онлайн','3 дні поспіль, 6 100 ₴'],['24–25 січня глянути прогноз','Реальний прогноз — за ~10 днів']],
- kyiv:[['Забронювати 2 тримісні номери','«Гуцульська світлиця», 17–21.02, по 11 200 ₴'],['Забронювати великий чан на чт 18:00','Малий на чотирьох тісний'],['Уточнити в готелі','Окремі ліжка, час і ціна сніданку'],['Підготувати машину','Зимова гума, повний бак, багажник для дошок']],
- odesa:[['Квиток Одеса → Київ на 16.02','«Чорноморець» №106, відправлення 21:00'],['Зворотний квиток на 21.02','Приїжджаємо в Київ близько 16:30'],['Бутерброди на дорогу','Туди й назад їмо своє']],
- dnipro:[['Квиток Дніпро → Київ на 16.02','Поїзд №37, відправлення 18:00'],['Зворотний квиток на 21.02','Приїжджаємо в Київ близько 16:30'],['Бутерброди на дорогу','Туди й назад їмо своє']]
+ common:[['Купити скі-пас онлайн','3 дні поспіль, 6 100 ₴','skipass'],['24–25 січня глянути прогноз','Реальний прогноз — за ~10 днів','forecast']],
+ kyiv:[['Забронювати 2 тримісні номери','«Гуцульська світлиця», 17–21.02, по 11 200 ₴','rooms'],['Забронювати великий чан на чт 18:00','Малий на чотирьох тісний','chan'],['Уточнити в готелі','Окремі ліжка, час і ціна сніданку','hotel'],['Підготувати машину','Зимова гума, повний бак, багажник для дошок','car']],
+ odesa:[['Квиток Одеса → Київ на 16.02','«Чорноморець» №106, відправлення 21:00','train-to'],['Зворотний квиток на 21.02','Приїжджаємо в Київ близько 16:30','train-back'],['Бутерброди на дорогу','Туди й назад їмо своє','food']],
+ dnipro:[['Квиток Дніпро → Київ на 16.02','Поїзд №37, відправлення 18:00','train-to'],['Зворотний квиток на 21.02','Приїжджаємо в Київ близько 16:30','train-back'],['Бутерброди на дорогу','Туди й назад їмо своє','food']]
 };
 const RISKS=[
  ['Бронь без повернення коштів','При відлизі гроші за житло не повернуть'],
@@ -277,15 +293,46 @@ const renderBudget=()=>{
  $('bars').innerHTML=h;
 };
 
-const todoList=()=>me?TODO[me.from].concat(TODO.common):TODO.common;
-const renderTodo=()=>{
- const key='bk-todo-'+(me?me.id:'x');let st={};try{st=JSON.parse(ls.get(key)||'{}')}catch(e){}
- const L=todoList();
- $('todo').innerHTML=L.map((t,i)=>`<label><input type="checkbox" id="t${i}"${st[i]?' checked="checked"':''}/><div><b>${t[0]}</b><span>${t[1]}</span></div></label>`).join('');
- const n=L.filter((_,i)=>st[i]).length;$('pg').style.width=(n/L.length*100)+'%';$('pt').textContent=`${n} з ${L.length}`;
- $('todoSub').textContent=me?`Список для: ${me.n}. Галочки зберігаються на цьому телефоні.`:'Обери себе справа внизу, щоб побачити свій список.';
- $('todo').onchange=e=>{st[+e.target.id.slice(1)]=e.target.checked;ls.set(key,JSON.stringify(st));renderTodo()};
+const API='https://script.google.com/macros/s/AKfycbxf1RoStqa2A_7dGTaAyt42PlWKBpKkn1JSxbQOY5vwLa2PY3SDHweOuBc-76fZLV5t/exec';
+const jget=k=>{try{return JSON.parse(ls.get(k)||'{}')||{}}catch(e){return {}}};
+let CH=jget('bk-checks'), PEND=jget('bk-pend'), net='wait', busy=false;
+const listOf=p=>TODO[p.from].concat(TODO.common);
+const save=()=>{ls.set('bk-checks',JSON.stringify(CH));ls.set('bk-pend',JSON.stringify(PEND))};
+// разово переносимо старі локальні галочки
+if(!ls.get('bk-mig')){PEOPLE.forEach(p=>{const o=jget('bk-todo-'+p.id);listOf(p).forEach((t,i)=>{if(o[i]){CH[p.id+'|'+t[2]]=true;PEND[p.id+'|'+t[2]]=true}})});ls.set('bk-mig','1');save()}
+const push=async()=>{
+ for(const k of Object.keys(PEND)){
+  const [u,i]=k.split('|');
+  try{const r=await fetch(`${API}?action=set&u=${u}&i=${i}&d=${PEND[k]?1:0}`).then(r=>r.json());if(r.ok){delete PEND[k];save()}}catch(e){net='off';return}
+ }
 };
+const sync=async()=>{
+ if(busy)return;busy=true;
+ try{
+  await push();
+  const r=await fetch(API+'?action=list').then(r=>r.json());
+  if(r.ok){CH=Object.assign({},r.checks,PEND);net='ok';save()}
+ }catch(e){net='off'}
+ busy=false;renderTodo();
+};
+const renderTodo=()=>{
+ const st=net==='off'?'Немає звʼязку — галочки збережені на телефоні й підтягнуться пізніше.':net==='ok'?'Спільний список: галочки бачать усі четверо.':'Завантажую спільний список…';
+ if(!me){$('todo').innerHTML='';$('pg').style.width='0%';$('pt').textContent='';$('todoSub').textContent='Обери себе справа внизу, щоб побачити свій список.'}
+ else{
+  const L=listOf(me);
+  $('todo').innerHTML=L.map(t=>`<label><input type="checkbox" data-i="${t[2]}"${CH[me.id+'|'+t[2]]?' checked="checked"':''}/><div><b>${t[0]}</b><span>${t[1]}</span></div></label>`).join('');
+  const n=L.filter(t=>CH[me.id+'|'+t[2]]).length;$('pg').style.width=(n/L.length*100)+'%';$('pt').textContent=`${n} з ${L.length}`;
+  $('todoSub').textContent=st;
+ }
+ $('team').innerHTML=PEOPLE.filter(p=>!me||p.id!==me.id).map(p=>{
+  const L=listOf(p),n=L.filter(t=>CH[p.id+'|'+t[2]]).length;
+  return `<div class="tm"><div class="tmh"><span class="av">${p.n[0]}</span><b>${p.n}</b><em class="${n===L.length?'ok':''}">${n} з ${L.length}</em></div><div class="g"><s style="width:${(n/L.length*100).toFixed(0)}%"></s></div><ul>${L.map(t=>`<li class="${CH[p.id+'|'+t[2]]?'ok':''}">${t[0]}</li>`).join('')}</ul></div>`;
+ }).join('');
+};
+$('todo').addEventListener('change',e=>{const i=e.target.dataset.i;if(!i||!me)return;const k=me.id+'|'+i;CH[k]=e.target.checked;PEND[k]=e.target.checked;save();renderTodo();sync()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+window.addEventListener('online',sync);
+setInterval(()=>{if(!document.hidden&&$('v-todo').classList.contains('on'))sync()},20000);
 
 const render=()=>{
  $('av').textContent=me?me.n[0]:'?';
@@ -311,6 +358,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'
 
 render();
 if(!me)openSheet();
+sync();
 }
 //]]>
 </script>
