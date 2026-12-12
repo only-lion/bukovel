@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f2a2e"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Буковель"/>
+<title>Буковель 17–21 лютого</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light dark;--bg:#f2f5f4;--ink:#0f2326;--mute:#5a7073;--card:#fff;--line:#e1e9e7;--pine:#0f2a2e;--pine2:#163a3f;--snow:#f5faf9;--red:#e2412f;--ice:#9fd4dc}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1719;--ink:#e8f0ef;--mute:#93abac;--card:#132629;--line:#21393b}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:var(--pine)}
+body{position:fixed;inset:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Rubik,Inter,system-ui,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+header{background:var(--pine);color:var(--snow);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 0;flex:none;position:relative;z-index:3}
+.who{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 4px;border-radius:999px;background:rgba(255,255,255,.1)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px Rubik,sans-serif;flex:none}
+.who b{font:700 18px/1 Rubik,sans-serif}
+.who svg{width:18px;height:18px;stroke:#bcd6d5;fill:none;stroke-width:2.5;flex:none}
+header h1{font-size:24px;margin:12px 0 0}
+header svg.mt{display:block;width:calc(100% + 32px);margin:6px -16px -1px;height:44px}
+header svg.mt .gr{fill:var(--bg)}
+
+.stage{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding:16px 16px 24px}
+.wrap{max-width:720px;margin:0 auto}
+.sec{font-size:21px;margin:4px 0 4px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+
+.days{flex:none;display:grid;gap:6px;padding:10px 16px;background:var(--bg)}
+.days button{height:44px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:5px;color:var(--mute);font-size:14px;transition:background .15s,color .15s,transform .15s}
+.days button b{font:700 16px/1 Rubik,sans-serif;color:var(--ink)}
+.days button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 12px rgba(226,65,47,.35);transform:translateY(-1px)}
+.days button[aria-selected=true] b{color:#fff}
+.days button:active{transform:scale(.96)}
+
+.pager{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding:6px 16px 24px}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 10px}
+.dayhead h2{font-size:21px}
+.dayhead span{color:var(--mute);font-size:15px;white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.tl li{display:grid;grid-template-columns:58px 12px minmax(0,1fr);gap:10px;align-items:start;padding:13px 14px;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl time{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px}
+.tl i{width:10px;height:10px;border-radius:50%;background:var(--ice);margin-top:7px}
+.tl li.hi{background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.tl li.hi i{background:var(--red)}
+.tl li.hi span{font-weight:600;color:var(--red)}
+.tl li.tbd span{color:var(--mute);font-style:italic}
+
+.total{background:var(--pine);color:var(--snow);border-radius:20px;padding:18px}
+.total b{display:block;font:700 40px/1 Rubik,sans-serif;color:#ff9a8a}
+.total span{color:#bcd6d5;font-size:15px}
+.bars{margin-top:14px;display:grid;gap:10px}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.bar .t em{font:500 18px Rubik,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .g{height:8px;border-radius:4px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.bar .g s{display:block;height:100%;background:var(--pine);border-radius:4px}
+.bar.est .g s{background:repeating-linear-gradient(90deg,var(--ice) 0 8px,#6fa9b1 8px 11px)}
+.bar p{margin:0;color:var(--mute);font-size:14px}
+.bar.extra{border-style:dashed}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.list label,.list .it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px;border-top:1px solid var(--line);min-height:56px;align-items:start}
+.list > :first-child{border-top:0}
+.list input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--mute);margin:1px 0 0;display:grid;place-items:center}
+.list input:checked{background:var(--pine);border-color:var(--pine)}
+.list input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.list input:checked + div b{text-decoration:line-through;color:var(--mute)}
+.list b{display:block;font-weight:600}
+.list div span{color:var(--mute);font-size:14px}
+.dot{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.dot.ok{background:var(--pine)}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--mute);font-size:14px}
+.prog .g{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .g s{display:block;height:100%;background:var(--red);transition:width .25s}
+.links a{text-decoration:none}
+
+nav.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pine);border-top:1px solid rgba(255,255,255,.08);padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;font-size:12px;color:#8fa9aa;border-radius:12px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected=true]{color:#ff6a57}
+
+.scrim{position:fixed;inset:0;background:rgba(5,15,17,.55);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 16px);animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:20px;margin:0 0 4px}
+.sheet p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.sheet button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 6px;border-top:1px solid var(--line);text-align:left}
+.sheet button b{display:block;font-weight:600;font-size:17px}
+.sheet button span{color:var(--mute);font-size:14px}
+.sheet button[aria-current=true]::after{content:"✓";margin-left:auto;color:var(--red);font-weight:700;font-size:20px;padding-right:6px}
+@media (min-width:760px){.sheet{border-radius:22px;margin-bottom:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <button class="who" id="whoBtn" aria-haspopup="dialog">
+    <span class="av" id="av">?</span>
+    <b id="whoName">Обери себе</b>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <h1>Буковель, 17–21 лютого</h1>
+  <svg xmlns="http://www.w3.org/2000/svg" class="mt" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 36 L50 12 L85 28 L130 4 L175 30 L220 9 L265 27 L310 2 L355 23 L400 10 L400 44 L0 44Z" fill="#3f6b6e" opacity=".55"/>
+    <path d="M0 44 L0 33 L70 18 L120 34 L190 15 L260 36 L330 20 L400 31 L400 44Z" fill="#244649"/>
+    <path d="M190 15 L202 22 L196 23 L191 26 L186 23 L179 24 L176 21Z M70 18 L80 23 L75 24 L70 27 L65 24 L59 25Z M330 20 L341 26 L335 27 L330 30 L325 27 L318 28Z" fill="#f5faf9"/>
+    <path class="gr" d="M0 44 L0 40 Q200 33 400 40 L400 44Z"/>
+  </svg>
+</header>
+
+<div class="stage">
+  <section class="view on" id="v-plan" aria-label="План">
+    <div class="days" role="tablist" id="days"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <section class="view" id="v-budget" aria-label="Бюджет">
+    <div class="scroll"><div class="wrap">
+      <div class="total"><b>22 300 ₴</b><span>на одну людину · ≈ 89 200 ₴ на всіх чотирьох</span></div>
+      <div class="bars" id="bars"></div>
+      <p class="note">Переривчаста заливка — оцінка. Номери діляться на двох, дизель і чани — на чотирьох. Закладай 21–25 тис. Не враховано: прокат, алкоголь, страховка, парковка біля підйомників. Ціни на 12.12.2026.</p>
+    </div></div>
+  </section>
+
+  <section class="view" id="v-todo" aria-label="Зробити заздалегідь">
+    <div class="scroll"><div class="wrap">
+      <h2 class="sec">Зробити заздалегідь</h2>
+      <p class="sub" id="todoSub">Галочки зберігаються на цьому телефоні.</p>
+      <div class="prog"><div class="g"><s id="pg"></s></div><span id="pt"></span></div>
+      <div class="list" id="todo"></div>
+    </div></div>
+  </section>
+
+  <section class="view" id="v-info" aria-label="Інфо">
+    <div class="scroll"><div class="wrap">
+      <h2 class="sec">Збір у Києві, ср 17.02</h2>
+      <p class="sub">Лев забирає всіх на Київ-Пасажирському, виїзд о 06:45.</p>
+      <div class="list">
+        <div class="it"><div class="dot">1</div><div><b>Василь і Єгор — «Чорноморець» №106</b><span>Одеса-Головна 21:00 (вт 16.02) → Київ-Пас. 06:02</span></div></div>
+        <div class="it"><div class="dot">2</div><div><b>Артем — поїзд №37</b><span>Дніпро-Головний 18:00 (вт 16.02) → Київ-Пас. 06:24</span></div></div>
+        <div class="it"><div class="dot ok">✓</div><div><b>Лев — на машині</b><span>Hyundai ix35 (дизель), чекає на вокзалі</span></div></div>
+      </div>
+      <h2 class="sec">Що врахувати</h2>
+      <div class="list" id="risks"></div>
+      <h2 class="sec">Посилання</h2>
+      <div class="list links">
+        <a class="it" target="_blank" rel="noopener" href="https://booking.uz.gov.ua/"><div class="dot ok">↗</div><div><b>Квитки Укрзалізниці</b><span>Поїзди до Києва і назад</span></div></a>
+        <a class="it" target="_blank" rel="noopener" href="https://www.booking.com/hotel/ua/gutsuls-ka-svitlitsia-polyanytsya.html?checkin=2027-02-17&amp;checkout=2027-02-21&amp;group_adults=2&amp;selected_currency=UAH"><div class="dot ok">↗</div><div><b>Гуцульська світлиця</b><span>Booking, 17–21 лютого</span></div></a>
+        <a class="it" target="_blank" rel="noopener" href="https://bukovel.com/skipass"><div class="dot ok">↗</div><div><b>Скі-паси Буковель</b><span>Тарифи й купівля онлайн</span></div></a>
+        <a class="it" target="_blank" rel="noopener" href="https://aquapark.bukovel.com/prices"><div class="dot ok">↗</div><div><b>Спа «Мавка»</b><span>Ціни аквапарку та спа</span></div></a>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-v="plan" aria-selected="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>План</button>
+  <button role="tab" data-v="budget" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Бюджет</button>
+  <button role="tab" data-v="todo" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Заздалегідь</button>
+  <button role="tab" data-v="info" aria-selected="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Інфо</button>
+</nav>
+</div>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="shT">Хто ти?</h3>
+    <p>План, чек-лист і дорога підлаштуються під тебе.</p>
+    <div id="people"></div>
+  </div>
+</div>
+
+<script>
+//<![CDATA[
+{
+const PEOPLE=[
+ {id:'lev',n:'Лев',from:'kyiv',d:'з Києва · за кермом'},
+ {id:'vasyl',n:'Василь',from:'odesa',d:'з Одеси · «Чорноморець»'},
+ {id:'artem',n:'Артем',from:'dnipro',d:'з Дніпра · поїзд №37'},
+ {id:'yehor',n:'Єгор',from:'odesa',d:'з Одеси · «Чорноморець»'}
+];
+const ROAD=[['~09:45','Заправка і кава, район Житомира'],['~12:45','Зупинка: свої бутерброди, ~20 хв'],['~14:45','Івано-Франківськ → Яремче'],['15:45','Заселення у «Світлицю»'],['16:15','Розбір речей, продукти й вода'],['19:00','Вечеря'],['22:00','Відбій']];
+const WED={
+ kyiv:[['05:40','Виїзд з дому на вокзал'],['06:02','Прибуває «Чорноморець»: Василь і Єгор'],['06:24','Прибуває №37 з Дніпра: Артем'],['06:45','Усі в машині — виїзд',1]],
+ odesa:[['06:02','Прибуття «Чорноморця», Київ-Пас.'],['06:24','Чекаємо Артема з Дніпра'],['06:45','Лев забирає з вокзалу — виїзд',1]],
+ dnipro:[['06:24','Прибуття поїзда №37, Київ-Пас.'],['06:45','Лев забирає з вокзалу — виїзд',1]]
+};
+const TUE={
+ odesa:[['20:30','На вокзалі Одеса-Головна'],['21:00','Відправлення «Чорноморця» №106',1],['21:00–06:02','Ніч у потязі']],
+ dnipro:[['17:30','На вокзалі Дніпро-Головний'],['18:00','Відправлення поїзда №37',1],['18:00–06:24','Ніч у потязі']]
+};
+const SKI=[['07:00','Підйом'],['07:30','Сніданок'],['08:00','Виїзд до підйомників'],['08:30','Перший підйом'],['~12:00','Чай на схилі'],['15:30','Кінець катання']];
+const SUN={
+ kyiv:[['~16:30','Висадити хлопців на Київ-Пас.'],['~17:00','Вдома']],
+ trav:[['~16:30','Київ-Пас., Лев висаджує на вокзалі'],['?','Зворотний квиток додому — уточнюється',0,1]]
+};
+const plan=p=>{
+ const out=[];
+ if(TUE[p.from])out.push({d:'16',w:'Вт',t:'Вівторок, 16 лютого',s:'Потяг до Києва',l:TUE[p.from]});
+ out.push({d:'17',w:'Ср',t:'Середа, 17 лютого',s:'Дорога',l:WED[p.from].concat(ROAD)});
+ out.push({d:'18',w:'Чт',t:'Четвер, 18 лютого',s:'Катання + чани',l:SKI.concat([['16:00','Готель, душ, відпочинок'],['18:00','Чани до 20:00',1],['20:30','Вечеря'],['23:00','Відбій']])});
+ out.push({d:'19',w:'Пт',t:'Пʼятниця, 19 лютого',s:'Катання',l:SKI.concat([['16:00','Готель, відпочинок'],['19:30','Вечеря'],['23:00','Відбій']])});
+ out.push({d:'20',w:'Сб',t:'Субота, 20 лютого',s:'Катання + спа',l:SKI.concat([['16:00','Готель, речі для спа'],['16:30','Спа «Мавка», 4 години до 20:30',1],['21:00','Вечеря'],['23:00','Збір речей, відбій']])});
+ out.push({d:'21',w:'Нд',t:'Неділя, 21 лютого',s:'Додому',l:[['07:00','Підйом, виселення'],['07:30','Виїзд'],['~10:00','Заправка: кава й бутерброди'],['~13:00','Зупинка: бутерброди']].concat(p.from==='kyiv'?SUN.kyiv:SUN.trav)});
+ return out;
+};
+const BUDGET=[
+ ['Скі-пас, 3 дні поспіль',6100,'Офіційний тариф високого сезону, звичайний'],
+ ['Проживання, 4 ночі',5600,'2 тримісні номери по 11 200 ₴, без сніданку, без повернення коштів'],
+ ['Вечері, чай, бутерброди',4100,'4 вечері по ~800 ₴, чай ~600 ₴, дорога ~300 ₴',1],
+ ['Дизель, ix35',2300,'~1 300 км × 7,5 л/100 ≈ 98 л × 94,64 ₴ ÷ 4',1],
+ ['Спа «Мавка», 4 години',2000,'Дорослий тариф із сайту аквапарку'],
+ ['Сніданки, 4 рази',1200,'~300 ₴ за раз, уточнити в готелі',1],
+ ['Чани, 2 години',1000,'Великий чан, ~4 000 ₴ на компанію',1]
+];
+const TODO={
+ common:[['Купити скі-пас онлайн','3 дні поспіль, 6 100 ₴'],['24–25 січня глянути прогноз','Реальний прогноз — за ~10 днів']],
+ kyiv:[['Забронювати 2 тримісні номери','«Гуцульська світлиця», 17–21.02, по 11 200 ₴'],['Забронювати великий чан на чт 18:00','Малий на чотирьох тісний'],['Уточнити в готелі','Окремі ліжка, час і ціна сніданку'],['Підготувати машину','Зимова гума, повний бак, багажник для дошок']],
+ odesa:[['Квиток Одеса → Київ на 16.02','«Чорноморець» №106, відправлення 21:00'],['Зворотний квиток на 21.02','Приїжджаємо в Київ близько 16:30'],['Бутерброди на дорогу','Туди й назад їмо своє']],
+ dnipro:[['Квиток Дніпро → Київ на 16.02','Поїзд №37, відправлення 18:00'],['Зворотний квиток на 21.02','Приїжджаємо в Київ близько 16:30'],['Бутерброди на дорогу','Туди й назад їмо своє']]
+};
+const RISKS=[
+ ['Бронь без повернення коштів','При відлизі гроші за житло не повернуть'],
+ ['Канікули першокласників 15–21.02','На трасах і в спа більше сімей'],
+ ['До підйомників 1,5–2 км','Щоранку на машині, парковка може бути платна'],
+ ['Поїзди можуть запізнитися','Виїзд і заселення зсунуться']
+];
+
+const $=id=>document.getElementById(id);
+const f=n=>n.toLocaleString('uk-UA').split(String.fromCharCode(160)).join(' ');
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const pager=$('pager');
+
+let me=PEOPLE.find(p=>p.id===ls.get('bk-user'))||null, DAYS=[], cur=0;
+
+const mark=i=>{cur=i;[...$('days').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i?'true':'false'))};
+const goDay=(i,smooth)=>{i=Math.max(0,Math.min(DAYS.length-1,i));mark(i);pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?'smooth':'auto'})};
+
+let raf=0;
+pager.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const i=Math.round(pager.scrollLeft/Math.max(1,pager.clientWidth));if(i!==cur&&i>=0&&i<DAYS.length)mark(i)})},{passive:true});
+window.addEventListener('resize',()=>{pager.scrollLeft=cur*pager.clientWidth});
+
+const renderPlan=()=>{
+ DAYS=plan(me||PEOPLE[0]);
+ $('days').style.gridTemplateColumns=`repeat(${DAYS.length},minmax(0,1fr))`;
+ $('days').innerHTML=DAYS.map((d,i)=>`<button role="tab" data-i="${i}" aria-selected="false"><span>${d.w}</span><b>${d.d}</b></button>`).join('');
+ pager.innerHTML=DAYS.map(d=>`<div class="page"><div class="wrap"><div class="dayhead"><h2>${d.t}</h2><span>${d.s}</span></div><ul class="tl">${d.l.map(r=>`<li class="${r[2]?'hi':''}${r[3]?' tbd':''}"><time>${r[0]}</time><i></i><span>${r[1]}</span></li>`).join('')}</ul></div></div>`).join('');
+ const now=new Date();const t=now.getFullYear()===2027&&now.getMonth()===1?DAYS.findIndex(d=>+d.d===now.getDate()):-1;
+ const start=t>=0?t:0;
+ requestAnimationFrame(()=>goDay(start,false));
+};
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goDay(+b.dataset.i,true)});
+
+const renderBudget=()=>{
+ const max=Math.max(...BUDGET.map(r=>r[1]));
+ let h=BUDGET.map(r=>`<div class="bar${r[3]?' est':''}"><div class="t"><span>${r[0]}</span><em>${r[3]?'~':''}${f(r[1])} ₴</em></div><div class="g"><s style="width:${(r[1]/max*100).toFixed(1)}%"></s></div><p>${r[2]}</p></div>`).join('');
+ if(me&&me.from!=='kyiv')h+=`<div class="bar extra"><div class="t"><span>Квитки на потяг</span><em>окремо</em></div><p>${me.from==='odesa'?'Одеса ⇄ Київ':'Дніпро ⇄ Київ'} — не враховано в сумі вище</p></div>`;
+ $('bars').innerHTML=h;
+};
+
+const todoList=()=>me?TODO[me.from].concat(TODO.common):TODO.common;
+const renderTodo=()=>{
+ const key='bk-todo-'+(me?me.id:'x');let st={};try{st=JSON.parse(ls.get(key)||'{}')}catch(e){}
+ const L=todoList();
+ $('todo').innerHTML=L.map((t,i)=>`<label><input type="checkbox" id="t${i}"${st[i]?' checked="checked"':''}/><div><b>${t[0]}</b><span>${t[1]}</span></div></label>`).join('');
+ const n=L.filter((_,i)=>st[i]).length;$('pg').style.width=(n/L.length*100)+'%';$('pt').textContent=`${n} з ${L.length}`;
+ $('todoSub').textContent=me?`Список для: ${me.n}. Галочки зберігаються на цьому телефоні.`:'Обери себе вгорі, щоб побачити свій список.';
+ $('todo').onchange=e=>{st[+e.target.id.slice(1)]=e.target.checked;ls.set(key,JSON.stringify(st));renderTodo()};
+};
+
+const render=()=>{
+ $('av').textContent=me?me.n[0]:'?';
+ $('whoName').textContent=me?me.n:'Обери себе';
+ renderPlan();renderBudget();renderTodo();
+ $('people').innerHTML=PEOPLE.map(p=>`<button data-id="${p.id}" aria-current="${me&&me.id===p.id?'true':'false'}"><span class="av">${p.n[0]}</span><span><b>${p.n}</b><span>${p.d}</span></span></button>`).join('');
+};
+
+const openSheet=()=>{$('scrim').classList.add('on')};
+const closeSheet=()=>{$('scrim').classList.remove('on')};
+$('whoBtn').addEventListener('click',openSheet);
+$('scrim').addEventListener('click',e=>{if(e.target===$('scrim')&&me)closeSheet()});
+$('people').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=PEOPLE.find(p=>p.id===b.dataset.id);ls.set('bk-user',me.id);render();closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&me)closeSheet();if($('v-plan').classList.contains('on')){if(e.key==='ArrowRight')goDay(cur+1,true);if(e.key==='ArrowLeft')goDay(cur-1,true)}});
+
+$('risks').innerHTML=RISKS.map(r=>`<div class="it"><div class="dot">!</div><div><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join('');
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+ [...$('tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ if(b.dataset.v==='plan')requestAnimationFrame(()=>{pager.scrollLeft=cur*pager.clientWidth});
+});
+
+render();
+if(!me)openSheet();
+}
+//]]>
+</script>
+</body>
+</html>
