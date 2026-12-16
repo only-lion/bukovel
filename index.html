@@ -27,6 +27,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 header{background:var(--pine);color:var(--snow);padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0;flex:none;position:relative;z-index:3}
 .av{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px Rubik,sans-serif;flex:none}
 header h1{font-size:24px;margin:0}
+.var{display:inline-flex;gap:3px;margin-top:10px;background:rgba(255,255,255,.1);padding:3px;border-radius:12px}
+.var button{padding:0 14px;min-height:34px;border-radius:9px;font-size:14px;font-weight:600;color:#bcd6d5}
+.var button[aria-pressed=true]{background:var(--snow);color:var(--pine)}
 header svg.mt{display:block;width:calc(100% + 32px);margin:6px -16px -1px;height:44px}
 header svg.mt .gr{fill:var(--bg)}
 
@@ -132,6 +135,7 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
 <div class="app">
 <header>
   <h1>Буковель, 3–7 лютого</h1>
+  <div class="var" id="var" role="group" aria-label="Варіант житла"><button data-k="baza" aria-pressed="false">А · База</button><button data-k="shulc" aria-pressed="false">Б · Шульц</button></div>
   <svg xmlns="http://www.w3.org/2000/svg" class="mt" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 36 L50 12 L85 28 L130 4 L175 30 L220 9 L265 27 L310 2 L355 23 L400 10 L400 44 L0 44Z" fill="#3f6b6e" opacity=".55"/>
     <path d="M0 44 L0 33 L70 18 L120 34 L190 15 L260 36 L330 20 L400 31 L400 44Z" fill="#244649"/>
@@ -148,9 +152,9 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
 
   <section class="view" id="v-budget" aria-label="Бюджет">
     <div class="scroll"><div class="wrap">
-      <div class="total"><b>22 300 ₴</b><span>на одну людину · ≈ 89 200 ₴ на всіх чотирьох</span></div>
+      <div class="total"><b id="tot"></b><span id="totS"></span></div>
       <div class="bars" id="bars"></div>
-      <p class="note">Переривчаста заливка — оцінка. Номери діляться на двох, дизель і чани — на чотирьох. Закладай 21–25 тис. Не враховано: прокат, алкоголь, страховка, парковка біля підйомників. Ціни на 16.12.2026, житло — уточнюється.</p>
+      <p class="note">Переривчаста заливка — оцінка. Номери діляться на двох, пальне й чани — на чотирьох. Не враховано: алкоголь, страховка, парковка біля підйомників. Ціни на 16.12.2026. Варіант житла перемикається вгорі.</p>
     </div></div>
   </section>
 
@@ -167,19 +171,20 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
 
   <section class="view" id="v-info" aria-label="Інфо">
     <div class="scroll"><div class="wrap">
-      <h2 class="sec">Збір у Києві, ср 03.02</h2>
-      <p class="sub">Лев забирає всіх на Київ-Пасажирському, виїзд о 06:45.</p>
+      <h2 class="sec">Збір у Києві</h2>
+      <p class="sub">Вт 02.02 увечері Артем приїжджає до Лева. Ср 03.02 о 06:02 забираємо Василя й Єгора на Київ-Пас., виїзд о 06:15.</p>
       <div class="list">
-        <div class="it"><div class="dot">1</div><div><b>Василь і Єгор — «Чорноморець» №106</b><span>Одеса-Головна 21:00 (вт 02.02) → Київ-Пас. 06:02</span></div></div>
-        <div class="it"><div class="dot">2</div><div><b>Артем — поїзд №37</b><span>Дніпро-Головний 18:00 (вт 02.02) → Київ-Пас. 06:24</span></div></div>
-        <div class="it"><div class="dot ok">✓</div><div><b>Лев — на машині</b><span>Hyundai ix35 (дизель), чекає на вокзалі</span></div></div>
+        <div class="it"><div class="dot">1</div><div><b>Артем — Дніпро → Київ, вт 02.02</b><span>Приїзд увечері, поїзд уточнюється. Ночує у Лева</span></div></div>
+        <div class="it"><div class="dot">2</div><div><b>Василь і Єгор — «Чорноморець» №106</b><span>Одеса-Головна 21:00 (вт 02.02) → Київ-Пас. 06:02</span></div></div>
+        <div class="it"><div class="dot ok">✓</div><div><b>Лев — на машині</b><span>Машина уточнюється: ix35 або позашляховик 4×4</span></div></div>
       </div>
+      <h2 class="sec">Житло</h2>
+      <div class="list links" id="hotel"></div>
       <h2 class="sec">Що врахувати</h2>
       <div class="list" id="risks"></div>
       <h2 class="sec">Посилання</h2>
       <div class="list links">
         <a class="it" target="_blank" rel="noopener" href="https://booking.uz.gov.ua/"><div class="dot ok">↗</div><div><b>Квитки Укрзалізниці</b><span>Поїзди до Києва і назад</span></div></a>
-        <a class="it" target="_blank" rel="noopener" href="https://www.booking.com/hotel/ua/gutsuls-ka-svitlitsia-polyanytsya.html?checkin=2027-02-03&amp;checkout=2027-02-07&amp;group_adults=2&amp;selected_currency=UAH"><div class="dot ok">↗</div><div><b>Гуцульська світлиця</b><span>Booking, 3–7 лютого</span></div></a>
         <a class="it" target="_blank" rel="noopener" href="https://bukovel.com/skipass"><div class="dot ok">↗</div><div><b>Скі-паси Буковель</b><span>Тарифи й купівля онлайн</span></div></a>
         <a class="it" target="_blank" rel="noopener" href="https://aquapark.bukovel.com/prices"><div class="dot ok">↗</div><div><b>Спа «Мавка»</b><span>Ціни аквапарку та спа</span></div></a>
       </div>
@@ -211,54 +216,73 @@ nav.tabs button[aria-selected=true]{color:#ff6a57}
 const PEOPLE=[
  {id:'lev',n:'Лев',from:'kyiv',d:'з Києва · за кермом'},
  {id:'vasyl',n:'Василь',from:'odesa',d:'з Одеси · «Чорноморець»'},
- {id:'artem',n:'Артем',from:'dnipro',d:'з Дніпра · поїзд №37'},
+ {id:'artem',n:'Артем',from:'dnipro',d:'з Дніпра · ночує у Лева'},
  {id:'yehor',n:'Єгор',from:'odesa',d:'з Одеси · «Чорноморець»'}
 ];
-const ROAD=[['~09:45','Заправка і кава, район Житомира'],['~12:45','Зупинка: свої бутерброди, ~20 хв'],['~14:45','Івано-Франківськ → Яремче'],['15:45','Заселення в готель'],['16:15','Розбір речей, продукти й вода'],['19:00','Вечеря'],['22:00','Відбій']];
-const WED={
- kyiv:[['05:40','Виїзд з дому на вокзал'],['06:02','Прибуває «Чорноморець»: Василь і Єгор'],['06:24','Прибуває №37 з Дніпра: Артем'],['06:45','Усі в машині — виїзд',1]],
- odesa:[['06:02','Прибуття «Чорноморця», Київ-Пас.'],['06:24','Чекаємо Артема з Дніпра'],['06:45','Лев забирає з вокзалу — виїзд',1]],
- dnipro:[['06:24','Прибуття поїзда №37, Київ-Пас.'],['06:45','Лев забирає з вокзалу — виїзд',1]]
+const VARS={
+ baza:{k:'baza',tab:'А · База',n:'Baza Smart Hotel',price:9940,est:1,bf:1,walk:1,cancel:'19.01',
+  note:'Малий номер на двох з окремими ліжками, 19 877 ₴ за 4 ночі зі сніданком. На Booking такий лишився один, другий уточнити напряму',
+  info:['Baza Smart Hotel, урочище Вишня','Біля підйомника, до схилу пішки. Сніданок включено. Безкоштовне скасування до 19.01. У відгуках: тісні малі номери й шум від бару та клубу'],
+  url:'https://www.booking.com/hotel/ua/baza-smart.html?checkin=2027-02-03&checkout=2027-02-07&group_adults=2&no_rooms=1&selected_currency=UAH'},
+ shulc:{k:'shulc',tab:'Б · Шульц',n:'Шульц',price:5200,est:0,bf:0,walk:0,cancel:'03.01',
+  note:'2 тримісні номери по 10 400 ₴ за 4 ночі, без сніданку. Окремі ліжка підтвердити в чаті Booking',
+  info:['Шульц, урочище Вишня','~600 м від «Бази», до підйомника ~500 м, з лижами зручніше машиною. Без сніданку. Безкоштовне скасування до 03.01, передоплата протягом 2 днів після броні'],
+  url:'https://www.booking.com/hotel/ua/shulc.html?checkin=2027-02-03&checkout=2027-02-07&group_adults=2&no_rooms=1&selected_currency=UAH'}
 };
 const TUE={
- odesa:[['20:30','На вокзалі Одеса-Головна'],['21:00','Відправлення «Чорноморця» №106',1],['21:00–06:02','Ніч у потязі']],
- dnipro:[['17:30','На вокзалі Дніпро-Головний'],['18:00','Відправлення поїзда №37',1],['18:00–06:24','Ніч у потязі']]
+ kyiv:[['вечір','Зустрічаєш Артема з Дніпра на вокзалі',1],['вечір','Машину — на паркінг біля дому'],['','Артем ночує в тебе'],['22:30','Відбій, ранній підйом']],
+ dnipro:[['вдень','Поїзд Дніпро → Київ, квиток уточнюється',0,1],['вечір','Лев зустрічає на вокзалі',1],['','Ночівля у Лева'],['22:30','Відбій, ранній підйом']],
+ odesa:[['20:30','На вокзалі Одеса-Головна'],['21:00','Відправлення «Чорноморця» №106',1],['21:00–06:02','Ніч у потязі']]
 };
-const SKI=[['07:00','Підйом'],['07:30','Сніданок'],['08:00','Виїзд до підйомників'],['08:30','Перший підйом'],['~12:00','Чай на схилі'],['15:30','Кінець катання']];
-const SUN={
- kyiv:[['~16:30','Висадити хлопців на Київ-Пас.'],['~17:00','Вдома']],
- trav:[['~16:30','Київ-Пас., Лев висаджує на вокзалі'],['?','Зворотний квиток додому — уточнюється',0,1]]
+const WED={
+ kyiv:[['05:15','Підйом, кава'],['05:40','Лев і Артем їдуть на вокзал'],['06:02','Прибуває «Чорноморець»: Василь і Єгор'],['06:15','Усі в машині — виїзд у Карпати',1]],
+ odesa:[['06:02','Прибуття на Київ-Пас.'],['06:15','Лев і Артем забирають — виїзд',1]]
 };
-const plan=p=>{
+WED.dnipro=WED.kyiv;
+const road=v=>[['~09:15','Заправка і кава, район Житомира'],['~12:15','Зупинка: свої бутерброди, ~20 хв'],['~14:15','Івано-Франківськ → Яремче'],['~15:30','Прокат «Дзвін-Ски»: підібрати лижі й черевики, лишити там до ранку',1],['16:30','Заселення: '+v.n],['17:00','Продукти й вода'],['19:00','Вечеря'],['22:00','Відбій']];
+const ski=(v,first)=>[
+ ['07:15','Підйом'],
+ v.bf?['07:45','Сніданок у готелі']:['07:30','Сніданок у кафе поруч, ~300 ₴'],
+ first?['08:20','Забрати лижі в «Дзвін-Ски»']:['08:20','Лижі з лижної кімнати готелю'],
+ v.walk?['08:45','Перший підйом, до схилу пішки']:['08:45','Перший підйом, під’їзд машиною'],
+ ['~12:30','Обід на горі: свої бутерброди, кава'],
+ ['16:00','Кінець денного катання']];
+const plan=(p,v)=>{
  const out=[];
- if(TUE[p.from])out.push({d:'2',w:'Вт',t:'Вівторок, 2 лютого',s:'Потяг до Києва',l:TUE[p.from]});
- out.push({d:'3',w:'Ср',t:'Середа, 3 лютого',s:'Дорога',l:WED[p.from].concat(ROAD)});
- out.push({d:'4',w:'Чт',t:'Четвер, 4 лютого',s:'Катання + чани',l:SKI.concat([['16:00','Готель, душ, відпочинок'],['18:00','Чани до 20:00',1],['20:30','Вечеря'],['23:00','Відбій']])});
- out.push({d:'5',w:'Пт',t:'Пʼятниця, 5 лютого',s:'Катання',l:SKI.concat([['16:00','Готель, відпочинок'],['19:30','Вечеря'],['23:00','Відбій']])});
- out.push({d:'6',w:'Сб',t:'Субота, 6 лютого',s:'Катання + спа',l:SKI.concat([['16:00','Готель, речі для спа'],['16:30','Спа «Мавка», 4 години до 20:30',1],['21:00','Вечеря'],['23:00','Збір речей, відбій']])});
- out.push({d:'7',w:'Нд',t:'Неділя, 7 лютого',s:'Додому',l:[['07:00','Підйом, виселення'],['07:30','Виїзд'],['~10:00','Заправка: кава й бутерброди'],['~13:00','Зупинка: бутерброди']].concat(p.from==='kyiv'?SUN.kyiv:SUN.trav)});
+ out.push({d:'2',w:'Вт',t:'Вівторок, 2 лютого',s:p.from==='odesa'?'Потяг до Києва':p.from==='dnipro'?'Приїзд до Лева':'Зустріч Артема',l:TUE[p.from]});
+ out.push({d:'3',w:'Ср',t:'Середа, 3 лютого',s:'Дорога',l:WED[p.from].concat(road(v))});
+ out.push({d:'4',w:'Чт',t:'Четвер, 4 лютого',s:'Катання + чани',l:ski(v,1).concat([['16:30','Готель, душ'],['17:30','Чани, 2 години',1],['20:00','Вечеря в «Старій Ворохті»',1],['23:00','Відбій']])});
+ out.push({d:'5',w:'Пт',t:'Пʼятниця, 5 лютого',s:'Катання + вечірнє',l:ski(v,0).concat([['16:00','Готель, відпочинок'],['17:30','Вечірнє катання',1],['20:00','Вечеря: недорого й дуже смачно, банош',1],['23:00','Відбій']])});
+ out.push({d:'6',w:'Сб',t:'Субота, 6 лютого',s:'Катання + спа',l:[['07:15','Підйом'],v.bf?['07:45','Сніданок у готелі']:['07:30','Сніданок у кафе поруч, ~300 ₴'],['08:20','Машиною до центру курорту, паркінг біля «Мавки»',1],['08:45','Перший підйом'],['~12:30','Обід на горі: бутерброди, кава'],['16:00','Кінець катання, здати прокат («Дзвін-Ски» до 20:00)',1],['16:30','Спа «Мавка», 3 години',1],['19:30','Вечеря'],['22:30','Збір речей, відбій']]});
+ const back=[['07:30','Підйом, виселення'],['08:15',v.bf?'Сніданок у готелі':'Сніданок у кафе'],['09:00','Виїзд на Київ',1],['~12:00','Заправка, кава'],['~14:30','Зупинка: бутерброди']];
+ out.push({d:'7',w:'Нд',t:'Неділя, 7 лютого',s:'Додому',l:back.concat(p.from==='kyiv'?[['~18:00','Висадити хлопців на Київ-Пас.'],['~18:30','Вдома']]:[['~18:00','Київ-Пас., Лев висаджує на вокзалі'],['?','Зворотний квиток додому — уточнюється',0,1]])});
  return out;
 };
-const BUDGET=[
- ['Скі-пас, 3 дні поспіль',6100,'Офіційний тариф високого сезону, звичайний'],
- ['Проживання, 4 ночі',5600,'Варіант уточнюється, поки оцінка за минулими цінами',1],
- ['Вечері, чай, бутерброди',4100,'4 вечері по ~800 ₴, чай ~600 ₴, дорога ~300 ₴',1],
- ['Дизель, ix35',2300,'~1 300 км × 7,5 л/100 ≈ 98 л × 92,90 ₴ (ДП UPG) ÷ 4',1],
- ['Спа «Мавка», 4 години',2000,'Дорослий тариф із сайту аквапарку'],
- ['Сніданки, 4 рази',1200,'~300 ₴ за раз, уточнити в готелі',1],
- ['Чани, 2 години',1000,'Великий чан, ~4 000 ₴ на компанію',1]
-];
+const budget=(p,v)=>{
+ const r=[];
+ r.push(p&&p.id==='vasyl'?['Скі-пас, 3 дні',4250,'Знижка 30% за посвідченням: купувати в касі з оригіналом, фото на касі']:['Скі-пас, 3 дні',6100,'Онлайн на bukovel.com, 3 дні поспіль']);
+ r.push(['Проживання, 4 ночі',v.price,v.note,v.est]);
+ if(!v.bf)r.push(['Сніданки, 4 рази',1200,'~300 ₴ у кафе поруч',1]);
+ r.push(['Прокат «Дзвін-Ски», 3 дні',2760,'Лижі стандарт 570 ₴/день + черевики 350 ₴/день']);
+ r.push(['Вечері, кава, дорога',2700,'3 вечері ~700 ₴, кава на схилі, бутерброди в дорогу',1]);
+ r.push(['Пальне',2300,'~1 300 км, ділимо на 4. Залежить від машини: ix35 чи 4×4',1]);
+ r.push(['Спа «Мавка», 3 години',1500,'Уточнити ціну на сайті аквапарку',1]);
+ r.push(['Чани, 2 години',850,'3 400 ₴ на компанію ÷ 4']);
+ return r;
+};
+const DOCS=['Взяти оригінал посвідчення','Для знижки 30% на скі-пас','docs'];
 const TODO={
- common:[['Купити скі-пас онлайн','3 дні поспіль, 6 100 ₴','skipass'],['23–24 січня глянути прогноз','Реальний прогноз — за ~10 днів','forecast']],
- kyiv:[['Забронювати 2 тримісні номери','Варіант і ціну уточнюємо, 3–7.02','rooms'],['Забронювати великий чан на чт 18:00','Малий на чотирьох тісний','chan'],['Уточнити в готелі','Окремі ліжка, час і ціна сніданку','hotel'],['Підготувати машину','Зимова гума, повний бак, багажник для дошок','car']],
- odesa:[['Квиток Одеса → Київ на 02.02','«Чорноморець» №106, відправлення 21:00','train-to'],['Зворотний квиток на 07.02','Приїжджаємо в Київ близько 16:30','train-back'],['Бутерброди на дорогу','Туди й назад їмо своє','food']],
- dnipro:[['Квиток Дніпро → Київ на 02.02','Поїзд №37, відправлення 18:00','train-to'],['Зворотний квиток на 07.02','Приїжджаємо в Київ близько 16:30','train-back'],['Бутерброди на дорогу','Туди й назад їмо своє','food']]
+ common:[['Купити скі-пас онлайн','3 дні поспіль, 6 100 ₴','skipass'],['Прокат «Дзвін-Ски»','Лижі й черевики на 3 дні, забрати ввечері 3.02','rental'],['23–24 січня глянути прогноз','Реальний прогноз — за ~10 днів','forecast']],
+ kyiv:[['Вибрати й забронювати житло','База чи Шульц. Безкоштовне скасування: Шульц до 03.01, База до 19.01','rooms'],['Написати в готель','Окремі ліжка, сніданки, сушарка для черевиків','hotel'],['Забронювати чан на чт 17:30','3 400 ₴ на чотирьох','chan'],['Вирішити машину й підготувати','ix35 чи 4×4, зимова гума, повний бак','car']],
+ odesa:[['Квиток Одеса → Київ на 02.02','«Чорноморець» №106, відправлення 21:00','train-to'],['Зворотний квиток на 07.02','Приїжджаємо в Київ близько 18:00','train-back'],['Бутерброди на дорогу','Туди й назад їмо своє','food']],
+ dnipro:[['Квиток Дніпро → Київ на 02.02','Приїзд увечері, ночівля у Лева','train-to'],['Зворотний квиток на 07.02','Приїжджаємо в Київ близько 18:00','train-back'],['Бутерброди на дорогу','Туди й назад їмо своє','food']]
 };
 const RISKS=[
- ['Бронь без повернення коштів','При відлизі гроші за житло не повернуть'],
+ ['Окремі ліжка не гарантовані','База: другий такий номер уточнити напряму. Шульц: підтвердити в чаті Booking'],
  ['Початок лютого — найсніжніший тиждень','Дорога через Яремче може бути засніжена: зимова гума, ланцюги, запас часу'],
- ['До підйомників 1,5–2 км','Щоранку на машині, парковка може бути платна'],
- ['Поїзди можуть запізнитися','Виїзд і заселення зсунуться']
+ ['База: шумно','У відгуках скаржаться на звукоізоляцію, внизу бар і клуб. Просити верхній поверх'],
+ ['Шульц: передоплата за 2 дні','Інакше бронь можуть скасувати'],
+ ['Поїзд можуть затримати','Виїзд о 06:15 зсунеться']
 ];
 
 const $=id=>document.getElementById(id);
@@ -266,6 +290,7 @@ const f=n=>n.toLocaleString('uk-UA').split(String.fromCharCode(160)).join(' ');
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const pager=$('pager');
 
+let VK=VARS[ls.get('bk-var')]?ls.get('bk-var'):'shulc';const V=()=>VARS[VK];
 let me=PEOPLE.find(p=>p.id===ls.get('bk-user'))||null, DAYS=[], cur=0;
 
 const mark=i=>{cur=i;[...$('days').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i?'true':'false'))};
@@ -276,7 +301,7 @@ pager.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=
 window.addEventListener('resize',()=>{pager.scrollLeft=cur*pager.clientWidth});
 
 const renderPlan=()=>{
- DAYS=plan(me||PEOPLE[0]);
+ DAYS=plan(me||PEOPLE[0],V());
  $('days').style.gridTemplateColumns=`repeat(${DAYS.length},minmax(0,1fr))`;
  $('days').innerHTML=DAYS.map((d,i)=>`<button role="tab" data-i="${i}" aria-selected="false"><span>${d.w}</span><b>${d.d}</b></button>`).join('');
  pager.innerHTML=DAYS.map(d=>`<div class="page"><div class="wrap"><div class="dayhead"><h2>${d.t}</h2><span>${d.s}</span></div><ul class="tl">${d.l.map(r=>`<li class="${r[2]?'hi':''}${r[3]?' tbd':''}"><time>${r[0]}</time><i></i><span>${r[1]}</span></li>`).join('')}</ul></div></div>`).join('');
@@ -287,16 +312,19 @@ const renderPlan=()=>{
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goDay(+b.dataset.i,true)});
 
 const renderBudget=()=>{
- const max=Math.max(...BUDGET.map(r=>r[1]));
- let h=BUDGET.map(r=>`<div class="bar${r[3]?' est':''}"><div class="t"><span>${r[0]}</span><em>${r[3]?'~':''}${f(r[1])} ₴</em></div><div class="g"><s style="width:${(r[1]/max*100).toFixed(1)}%"></s></div><p>${r[2]}</p></div>`).join('');
+ const B=budget(me,V()),max=Math.max(...B.map(r=>r[1])),tot=B.reduce((a,r)=>a+r[1],0);
+ $('tot').textContent=f(tot)+' ₴';
+ $('totS').textContent=`${me?'на тебе':'на одну людину'} · варіант ${V().tab}`;
+ let h=B.map(r=>`<div class="bar${r[3]?' est':''}"><div class="t"><span>${r[0]}</span><em>${r[3]?'~':''}${f(r[1])} ₴</em></div><div class="g"><s style="width:${(r[1]/max*100).toFixed(1)}%"></s></div><p>${r[2]}</p></div>`).join('');
  if(me&&me.from!=='kyiv')h+=`<div class="bar extra"><div class="t"><span>Квитки на потяг</span><em>окремо</em></div><p>${me.from==='odesa'?'Одеса ⇄ Київ':'Дніпро ⇄ Київ'} — не враховано в сумі вище</p></div>`;
  $('bars').innerHTML=h;
+ $('hotel').innerHTML=Object.values(VARS).map(x=>`<a class="it" target="_blank" rel="noopener" href="${x.url.split('&').join('&amp;')}"><div class="dot${x.k===VK?'':' ok'}">${x.k===VK?'●':'↗'}</div><div><b>${x.tab}: ${x.info[0]}</b><span>${x.info[1]}</span></div></a>`).join('');
 };
 
 const API='https://script.google.com/macros/s/AKfycbxf1RoStqa2A_7dGTaAyt42PlWKBpKkn1JSxbQOY5vwLa2PY3SDHweOuBc-76fZLV5t/exec';
 const jget=k=>{try{return JSON.parse(ls.get(k)||'{}')||{}}catch(e){return {}}};
 let CH=jget('bk-checks'), PEND=jget('bk-pend'), net='wait', busy=false;
-const listOf=p=>TODO[p.from].concat(TODO.common);
+const listOf=p=>TODO[p.from].concat(p.id==='vasyl'?[DOCS]:[]).concat(TODO.common.map(t=>t[2]==='skipass'&&p.id==='vasyl'?['Скі-пас у касі зі знижкою 30%','Оригінал посвідчення, фото на касі. 4 250 ₴ замість 6 100','skipass']:t));
 const save=()=>{ls.set('bk-checks',JSON.stringify(CH));ls.set('bk-pend',JSON.stringify(PEND))};
 // разово переносимо старі локальні галочки
 if(!ls.get('bk-mig')){PEOPLE.forEach(p=>{const o=jget('bk-todo-'+p.id);listOf(p).forEach((t,i)=>{if(o[i]){CH[p.id+'|'+t[2]]=true;PEND[p.id+'|'+t[2]]=true}})});ls.set('bk-mig','1');save()}
@@ -337,6 +365,7 @@ setInterval(()=>{if(!document.hidden&&$('v-todo').classList.contains('on'))sync(
 const render=()=>{
  $('av').textContent=me?me.n[0]:'?';
  $('whoName').textContent=me?me.n:'Хто ти?';
+ [...$('var').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===VK?'true':'false'));
  renderPlan();renderBudget();renderTodo();
  $('people').innerHTML=PEOPLE.map(p=>`<button data-id="${p.id}" aria-current="${me&&me.id===p.id?'true':'false'}"><span class="av">${p.n[0]}</span><span><b>${p.n}</b><span>${p.d}</span></span></button>`).join('');
 };
@@ -348,6 +377,7 @@ $('scrim').addEventListener('click',e=>{if(e.target===$('scrim')&&me)closeSheet(
 $('people').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=PEOPLE.find(p=>p.id===b.dataset.id);ls.set('bk-user',me.id);render();closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&me)closeSheet();if($('v-plan').classList.contains('on')){if(e.key==='ArrowRight')goDay(cur+1,true);if(e.key==='ArrowLeft')goDay(cur-1,true)}});
 
+$('var').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.dataset.k===VK)return;VK=b.dataset.k;ls.set('bk-var',VK);const c=cur;render();requestAnimationFrame(()=>goDay(c,false))});
 $('risks').innerHTML=RISKS.map(r=>`<div class="it"><div class="dot">!</div><div><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join('');
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;
